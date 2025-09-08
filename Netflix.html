@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Netfliex Clone</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== MODAL STYLES ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+    }
+
+    .modal-content {
+      background-color: #1c1c1c;
+      margin: 10% auto;
+      padding: 30px 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      color: white;
+      position: relative;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .modal-content form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-content input {
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .modal-content button {
+      margin-top: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      background: #e50914;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .modal-content button:hover {
+      background: #f6121d;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-container">
+      <div class="logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix Logo" />
+      </div>
+      <nav class="nav-buttons">
+        <button class="btn" onclick="openModal('loginModal')">Log In</button>
+        <button class="btn btn-primary" onclick="openModal('signupModal')">Sign Up</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Unlimited movies, TV shows, and more</h1>
+      <p>Watch anywhere. Cancel anytime.</p>
+      <a href="#" class="btn btn-primary">Join Now</a>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content container">
+    <section class="section intro">
+      <h2>Welcome to Netflix Clone</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi ab nemo ipsam ipsa ut atque animi alias. Iusto, placeat odio...</p>
+    </section>
+
+    <!-- FEATURED SECTIONS -->
+    <section class="section trending">
+      <h2>Trending Now</h2>
+      <div class="movie-grid">
+        <div class="movie-card">
+          <img src="https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmYtYTAwZS00ZGFjLTgxODAtZDFkZjZkOTQ0OTFkXkEyXkFqcGdeQXVyNjUwNzk3NDc@._V1_.jpg" alt="The Godfather">
+          <h3>The Godfather</h3>
+        </div>
+
+        <div class="movie-card">
+          <img src="https://m.media-amazon.com/images/M/MV5BODU4MjU4NzYzOF5BMl5BanBnXkFtZTcwODI5OTM0Mw@@._V1_FMjpg_UX1000_.jpg" alt="Inception">
+          <h3>Inception</h3>
+        </div>
+
+        <div class="movie-card">
+          <img src="https://m.media-amazon.com/images/I/91KkWf50SoL._AC_UF1000,1000_QL80_.jpg" alt="Interstellar">
+          <h3>Interstellar</h3>
+        </div>
+
+        <div class="movie-card">
+          <img src="https://m.media-amazon.com/images/I/81tL1XCl0rL._AC_UF894,1000_QL80_.jpg" alt="Joker">
+          <h3>Joker</h3>
+        </div>
+      </div>  
+    </section>
+
+    <section class="section popular">
+      <h2>Popular on Netflix</h2>
+      <div class="movie-grid">
+        <div class="movie-card">
+          <img src="https://m.media-amazon.com/images/I/71niXI3lxlL._AC_UF894,1000_QL80_.jpg" alt="Stranger Things">
+          <h3>Stranger Things</h3>
+        </div>
+
+        <div class="movie-card">
+          <img src="https://m.media-amazon.com/images/I/81t6Wv9lkZL._AC_UF1000,1000_QL80_.jpg" alt="Money Heist">
+          <h3>Money Heist</h3>
+        </div>
+
+        <div class="movie-card">
+          <img src="https://m.media-amazon.com/images/I/81eOuZxr--L._AC_UF1000,1000_QL80_.jpg" alt="Breaking Bad">
+          <h3>Breaking Bad</h3>
+        </div>
+
+        <div class="movie-card">
+          <img src="https://m.media-amazon.com/images/I/71bg3tWDnIL._AC_UF894,1000_QL80_.jpg" alt="Dark">
+          <h3>Dark</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="section extra">
+      <h2>Random Thoughts</h2>
+      <div class="quote-box">
+        <p>Kese Ho Bhai? — Just a light-hearted note to say hello!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2025 Netfliex Clone. All rights reserved. made by @HAKKER-BOY</p>
+      <nav class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Help</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ===== LOGIN & SIGN-UP MODALS ===== -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+      <h2>Log In</h2>
+      <form>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="btn btn-primary">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="signupModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('signupModal')">&times;</span>
+      <h2>Sign Up</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== JS FOR MODALS ===== -->
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = "block";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // Close modal when clicking outside the content
+    window.onclick = function (event) {
+      const modals = document.querySelectorAll(".modal");
+      modals.forEach((modal) => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    };
+  </script>
+</body>
+</html>
